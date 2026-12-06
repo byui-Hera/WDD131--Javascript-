@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Spots | Find Your Next Spot</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="scripts/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.svg" alt="StudySpots logo" class="logo">
+                <span>StudySpots</span>
+            </a>
+            <nav aria-label="Primary Navigation">
+                <ul aria-label="nav-links">
+                    <li><a href="index.html" class="active"></a></li>
+                    <li><button type="button" id="toggle-favs-btn" class="nav-btn">Saved Favorites</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Find your next focus spot.</h1>
+            <p>Compare campus and neighbour study spaces based on noise, outlets, crowd level, and recent check-ins.</p>
+        </div>
+    </section>
+
+    <main class="home-layout">
+        <aside class="sidebar">
+            <div class="panel">
+                <h2>Filter Spots</h2>
+                <div class="form-group">
+                    <label for="filter-zone">Filter by Zone</label>
+                    <select id="filter-zone">
+                        <option value="all">All Zones</option>
+                        <option value="Campus">Campus</option>
+                        <option value="DownTown">DownTown</option>
+                        <option value="Riverside">Riverside</option>
+                    </select>
+                </div>
+
+                <div class="group-form">
+                    <label for="filter-noise">Noise Level</label>
+                    <select id="filter-noise">
+                        <option value="all">All Levels</option>
+                        <option value="Low">Low</option>
+                        <option value="Moderate">Moderate</option>
+                        <option value="Lively">Lively</option>
+                    </select>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="filter-outlets">
+                    <label for="filter-outlets">Outlets Available (4+)</label>
+                </div>
+
+                <button type="button" id="reset-filters-btn" class="btn btn-secondary">Reset Filters</button>
+            </div>
+
+            <div class="panel">
+                <h2>Add a Study Spot</h2>
+                <form id="add-spot-form" novalidate>
+                    <div class="form-group">
+                        <label for="spot-name">Spot Name</label>
+                        <input type="text" id="spot-name" placeholder="e.g., Science Atrium" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spot-zone">Zone</label>
+                        <select id="spot-zone">
+                            <option value="Campus">Campus</option>
+                            <option value="DownTown">DownTown</option>
+                            <option value="Riverside">Riverside</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="spot-noise">Noise Level</label>
+                        <select id="spot-noise">
+                            <option value="Low">Low</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Lively">Lively</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spot-outlets">Outlet Count</label>
+                        <input type="number" id="spot-outlets" min="0" max="50" value="6" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spot-note">Quick Check-In Note</label>
+                        <input type="text" id="spot-note" placeholder="e.g., Quiet corners near windows" required>
+                    </div>
+
+                    <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+                    <button type="submit" class="btn btn-secondary">Add Spot</button>
+                </form>
+            </div>
+        </aside>
+
+
+        <section class="results-area" aria-label="Study Spots Results">
+            <div class="stats-bar" id="stats-bar">
+                <span id="stats-count">0 Spots Found</span>
+                <span class="divider">|</span>
+                <span id="stats-favs"> 0 Favs</span>
+                <span class="divider">|</span>
+                <span id="stats-crowd">Avg Crowd: -</span>
+            </div>
+
+            <div id="spots-grid" class="spots-grid"></div>
+        </section>
+    </main>
+    
+    <footer class="site-footer">
+        <p>&copy; 2026 StudySpots &bull; Campus &amp; Local Study Spots Finder</p>
+    </footer>
+</body>
+</html>
